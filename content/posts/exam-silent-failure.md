@@ -1,35 +1,33 @@
 ---
-title: "The exam bug that wasn't a bug"
-description: "Students were losing their exam drafts on my platform. I went hunting for a bug that wasn't there."
+title: "The bug that never was: how a silent failure ate my students' exam drafts"
+description: "Students were losing their drafts on my exam platform. I spent days hunting a bug that wasn't there."
 date: 2026-12-30
 tags: ["Postmortem", "Frontend", "Domain Journals"]
 draft: false
 ---
 
-This one haunted me for a while.
+Some students were losing their exam drafts on Domain Journals. Not everyone, and not every time, which made it hard to talk about. More than 30 of them were affected, and for a while I was sure I'd find a bug in my code.
 
-Students were taking exams on Domain Journals, and some of them were losing their drafts. It didn't happen to everyone, and it didn't happen every time. More than 30 students were affected, and I kept going back to my code, sure I would find the mistake.
+I went through the save logic again and again. On my own machine it worked every time, so I couldn't break it. I also wondered if a student had accidentally created two drafts and confused things, but there was already a unique index on that, so it wasn't that either. I had no idea what was going on, and that bothered me more than anything.
 
-I read the save logic again and again. I tested it on my own machine, and it worked every time. I also checked whether any student had accidentally created more than one draft, which could have caused the error. But a unique index was already in place, so that couldn't be it. I couldn't pin down what was going on, and that was the worst part.
+## What the students told me
 
-## How I found it
+The answer came from the students. Domain Journals is a web app, so it was easy to reach them. I asked each one the same few things: what network they were on, what they saw, and what they did next. After a while a pattern showed up. Nearly everyone who lost a draft had a weak connection.
 
-The students told me. Because Domain Journals is a web app, I could reach them quickly, and I asked each of them the same few things: what network they were on, what they saw, and what they did next. A pattern came out. The people losing drafts were on weak connections.
+Then I looked at my code differently. It did exactly what I wrote: send the draft to the server. What I never wrote was what to do when that request doesn't get through. So nothing happened. No retry, no warning. The page acted like everything was fine, and the student kept typing into a draft that had never been saved.
 
-That changed my question. The code did exactly what I had written: send the draft to the server. What I had never written was what should happen when that request fails. The answer was nothing. No retry and no warning. The page carried on as if everything was fine, so the student kept typing into a draft that had never been saved.
-
-So it was never a bug. It was a silent failure, and those are harder to catch because nothing breaks and nothing tells you.
+That's why I couldn't find it. It wasn't a bug, just a silent failure, and nothing breaks when those happen.
 
 ## Why I missed it
 
-On my own connection, saving never failed. I had tested the case where everything works and moved on. Whether a save actually went through was a question I never thought to ask.
+My own connection never failed, so I never saw a failed save. I'd tested the case where everything works and moved on. It hadn't crossed my mind to ask whether a save had really gone through.
 
-## What I changed
+What still gets me is that empty, loading and error states are something I always include on a page. How the error state for saving a draft got left out, I honestly don't know. Finding it made me realise how much those states matter. They're what tells a user that something went wrong, and without them the failure stays invisible.
 
-A failed draft save is now visible to the student. If it doesn't save, they see it and can act on it before they leave the page. This stops the silent failure from happening again. The fix reached everyone the moment I deployed, because it's a web app.
+## The fix
 
-## What I took from it
+A failed draft save now shows up for the student. If it doesn't save, they can see it and deal with it before they leave the page. It can't fail quietly anymore. Since it's a web app, everyone had the fix the moment I deployed.
 
-Every request can fail, so every request needs an outcome the user can see. Saving, saved, failed. If any of those states is invisible, a failure there will be invisible too. I also test on a bad connection now, not only on mine.
+These days I treat every request as something that can fail, and I make sure the user can see when it does. I test on a bad connection now too, not just my own.
 
-I still think about those students.
+I still think about those 30 students.
