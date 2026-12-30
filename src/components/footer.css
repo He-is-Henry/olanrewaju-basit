@@ -1,0 +1,18 @@
+/* Overrides the bare `footer` rule in globals.css */
+footer.site-footer { display: block; text-align: left; padding: 40px 40px 28px; font-size: 0.78rem; }
+/* globals.css has a bare `nav {}` rule (the fixed top bar); undo it for the footer links */
+footer.site-footer nav.footer-links {
+  position: static; height: auto; padding: 0; background: none; backdrop-filter: none; border: 0;
+  display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px 28px; margin-bottom: 32px;
+}
+.footer-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px;
+  padding-top: 24px; border-top: 1px solid var(--border);
+}
+@media (max-width: 700px) {
+  footer.site-footer { padding: 36px 20px 24px; }
+  footer.site-footer nav.footer-links { flex-direction: row; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}

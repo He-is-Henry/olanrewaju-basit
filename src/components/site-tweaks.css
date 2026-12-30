@@ -1,0 +1,7 @@
+/* Small overrides that go with the blog update. */
+.achievement-icon {
+  display: grid; place-items: center; width: 44px; height: 44px; font-size: 1.4rem;
+  color: var(--accent); background: rgba(79, 255, 176, 0.08);
+  border: 1px solid rgba(79, 255, 176, 0.25); border-radius: 10px;
+}
+.hero-cta .btn svg { font-size: 1rem; }
