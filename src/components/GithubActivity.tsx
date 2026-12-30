@@ -7,7 +7,7 @@ const API = process.env.GH_CONTRIB_URL ?? "https://github-contributions-api.jogr
 
 async function load(user: string): Promise<Day[] | null> {
   try {
-    const res = await fetch(`${API}/${user}?y=last`, { next: { revalidate: 60 * 60 * 12 } });
+    const res = await fetch(`${API}/${user}?y=last`, { next: { revalidate: 60 * 60 } });
     if (!res.ok) return null;
     const json = (await res.json()) as { contributions?: Day[] };
     return json.contributions?.length ? json.contributions : null;
