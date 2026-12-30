@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { GithubGrid } from "./GithubGrid";
 
 type Day = { date: string; count: number; level: number };
 
@@ -28,16 +29,9 @@ export async function GithubActivity() {
     <div className="gh reveal">
       <div className="gh-head">
         <span><b>{total.toLocaleString("en-US")}</b> contributions in the last year</span>
-        <a href={site.github} target="_blank" rel="noopener noreferrer">@{user} ↗</a>
+        <a href={site.github} target="_blank" rel="noopener noreferrer">@{user} {"\u2197"}</a>
       </div>
-      <div className="gh-scroll">
-        <div className="gh-grid" role="img" aria-label={`${total} GitHub contributions in the last year`}>
-          {Array.from({ length: lead }, (_, i) => <span key={`pad${i}`} className="gh-pad" />)}
-          {days.map((d) => (
-            <span key={d.date} className={`gh-cell l${d.level}`} title={`${d.count} on ${d.date}`} />
-          ))}
-        </div>
-      </div>
+      <GithubGrid days={days} lead={lead} user={user} total={total} />
     </div>
   );
 }

@@ -60,3 +60,16 @@
 }
 
 .projects-note { margin-top: 28px; font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+/* GitHub hover tooltip */
+.gh-cell { cursor: pointer; transition: transform 0.1s; }
+.gh-cell:hover { transform: scale(1.35); outline: 1px solid rgba(255, 255, 255, 0.5); }
+.gh-tip {
+  position: fixed; z-index: 50; transform: translate(-50%, calc(-100% - 10px)); pointer-events: none;
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 8px; white-space: nowrap;
+  background: #14141c; border: 1px solid rgba(79, 255, 176, 0.35); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  font-size: 0.72rem; color: var(--muted);
+}
+.gh-tip strong { color: var(--heading); font-weight: 600; }
+.gh-tip em { font-style: normal; font-size: 0.64rem; color: var(--accent); margin-top: 2px; }
+@media (hover: none) { .gh-tip em { display: none; } }
