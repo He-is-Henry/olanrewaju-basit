@@ -7,7 +7,6 @@ const details: [string, string, string?][] = [
   ["Location", "Lagos, Nigeria"],
   ["Education", "BSc Project Management · LASU · 400L"],
   ["Focus", "Backend architecture · Auth systems · Mobile"],
-  ["Currently learning", "Python · Advanced DB design"],
   ["GitHub", "He-is-Henry", site.github],
 ];
 
