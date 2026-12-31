@@ -40,17 +40,7 @@ export const projects: Project[] = [
       "JWT",
       "Paystack",
     ],
-    links: [
-      { label: "Live site", href: "https://domainjournals.com" },
-      {
-        label: "Backend",
-        href: "https://github.com/He-is-Henry/domain-journals-backend",
-      },
-      {
-        label: "Frontend",
-        href: "https://github.com/domain-journals-hosting/domain-journals",
-      },
-    ],
+    links: [{ label: "Live site", href: "https://domainjournals.com" }],
   },
   {
     slug: "dsdhj",
@@ -65,11 +55,7 @@ export const projects: Project[] = [
       "PDF handling and file upload pipeline",
     ],
     stack: ["React", "Node.js", "Express", "MongoDB", "Cloudinary", "JWT"],
-    links: [
-      { label: "Live site", href: "https://dsdhj.ng" },
-      { label: "Backend", href: "https://github.com/He-is-Henry/dsdhj-api" },
-      { label: "Frontend", href: "https://github.com/He-is-Henry/dsdhj" },
-    ],
+    links: [{ label: "Live site", href: "https://dsdhj.ng" }],
   },
   {
     slug: "edu-champs",
@@ -85,7 +71,15 @@ export const projects: Project[] = [
       "Installable PWA with notifications users can control",
       "Login history and device management, with revocable sessions",
     ],
-    stack: ["Next.js", "Express", "TypeScript", "Mongoose", "MongoDB", "JWT", "PWA"],
+    stack: [
+      "Next.js",
+      "Express",
+      "TypeScript",
+      "Mongoose",
+      "MongoDB",
+      "JWT",
+      "PWA",
+    ],
     links: [{ label: "Live site", href: "https://edu-champs.netlify.app" }],
   },
   {
@@ -93,7 +87,7 @@ export const projects: Project[] = [
     name: "Recalli",
     status: "live",
     summary:
-      "A level-by-level memory game for dementia patients, built under HEAL Nexus, the organisation behind HealthHack, at global level. I led a team of 3 as lead developer.",
+      "A level-by-level memory game for dementia patients, built in 2026 under the HEAL Society Global Tech Team. I was Lead Developer, leading the coding and software development team (3 people) across several sub-teams.",
     features: [
       "Patients click through the tile game one level at a time",
       "Three chances per level: a wrong tile disappears, so the patient has to remember which one was wrong",
